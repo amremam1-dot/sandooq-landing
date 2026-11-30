@@ -466,6 +466,35 @@
       border-radius: var(--radius-full);
       box-shadow: 0 3px 8px rgba(16, 185, 129, 0.35);
     }
+    .plan-badge-top.badge-gold {
+      background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+      box-shadow: 0 3px 8px rgba(217, 119, 6, 0.35);
+    }
+    .plan-badge-top.badge-instapay {
+      background: linear-gradient(135deg, #7c3aed 0%, #5b21b6 100%);
+      box-shadow: 0 3px 8px rgba(124, 58, 237, 0.35);
+    }
+    .plan-channel-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: var(--radius-full);
+      margin-bottom: 8px;
+      width: fit-content;
+    }
+    .plan-channel-tag.instapay-only {
+      background: rgba(124, 58, 237, 0.14);
+      color: #a78bfa;
+      border: 1px solid rgba(124, 58, 237, 0.35);
+    }
+    .plan-channel-tag.all-channels {
+      background: rgba(16, 185, 129, 0.12);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
     .plan-header-row {
       display: flex;
       align-items: center;
@@ -1085,26 +1114,69 @@
       </div>
 
       <div class="plans-selection-grid">
+        <!-- 3 Years VIP Plan (InstaPay Exclusive) -->
+        <div class="plan-option-card" id="planCardThreeYears" onclick="selectPlan('three_years')">
+          <div class="plan-badge-top badge-gold">👑 الأعلى توفيراً (وفر 500 ج.م)</div>
+          <div class="plan-header-row">
+            <h3>باقة 3 سنوات المميزة</h3>
+            <div class="plan-radio-box"></div>
+          </div>
+          <span class="plan-channel-tag instapay-only">⚡ حصرية عبر إنستاباي فقط</span>
+          <div class="plan-price-row">
+            <span class="plan-price-num">1,300</span>
+            <span class="plan-price-period">ج.م / 3 سنوات (36 شهراً)</span>
+          </div>
+          <p class="plan-desc-note">
+            تعادل ~36.1 ج.م شهرياً فقط — راحة بال 3 سنوات كاملة بتوفير 10 شهور!
+          </p>
+          <ul class="plan-features-mini">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> مزامنة سحابية غير محدودة ومشفرة</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> كافة مميزات عم أمين وإيصالات واتساب</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> أولوية قصوى في الدعم الفني والتحديثات</li>
+          </ul>
+        </div>
+
         <!-- Yearly VIP Plan -->
         <div class="plan-option-card selected" id="planCardYearly" onclick="selectPlan('yearly')">
-          <div class="plan-badge-top">🔥 الأكثر توفيراً (وفر شهرين كاملين)</div>
+          <div class="plan-badge-top">🔥 الأكثر طلباً (وفر شهرين مجاناً)</div>
           <div class="plan-header-row">
             <h3>الاشتراك السنوي الذهبي (VIP)</h3>
             <div class="plan-radio-box"></div>
           </div>
+          <span class="plan-channel-tag all-channels">✓ متاح عبر إنستاباي و Google Play</span>
           <div class="plan-price-row">
-            <span class="plan-price-num">499.99</span>
+            <span class="plan-price-num">500</span>
             <span class="plan-price-period">ج.م / سنة (12 شهراً)</span>
           </div>
           <p class="plan-desc-note">
-            الحل الأفضل والأوفر لمعظم العمارات (توفير 100 ج.م مقارنة بالتجديد الشهري).
+            تعادل ~41.6 ج.م شهرياً — الحل الأفضل لمعظم العمارات (توفير 100 ج.م).
           </p>
           <ul class="plan-features-mini">
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> مزامنة سحابية غير محدودة ومشفرة</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> إيصالات ومطالبات واتساب الرسمية</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> الإدخال الصوتي مع عم أمين بالعامية المصرية</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> تقارير PDF وإكسيل معتمدة للجمعية العمومية</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> أولوية الدعم الفني وتحديثات التطبيق الدائمة</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> تقارير PDF وإكسيل وذكاء اصطناعي متكامل</li>
+          </ul>
+        </div>
+
+        <!-- 6 Months Plan (InstaPay Exclusive) -->
+        <div class="plan-option-card" id="planCardSixMonths" onclick="selectPlan('six_months')">
+          <div class="plan-badge-top badge-instapay">⚡ وفر 25 ج.م • إنستاباي فقط</div>
+          <div class="plan-header-row">
+            <h3>باقة نصف سنوية (6 شهور)</h3>
+            <div class="plan-radio-box"></div>
+          </div>
+          <span class="plan-channel-tag instapay-only">⚡ حصرية عبر إنستاباي فقط</span>
+          <div class="plan-price-row">
+            <span class="plan-price-num">275</span>
+            <span class="plan-price-period">ج.م / 6 شهور</span>
+          </div>
+          <p class="plan-desc-note">
+            تعادل ~45.8 ج.م شهرياً — خيار اقتصادي مرن لنصف سنة بدون تجديد شهري.
+          </p>
+          <ul class="plan-features-mini">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> النسخ السحابي المشفر للبيانات</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> إيصالات واتساب وتقارير PDF وإكسيل</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> دعم الإدخال الصوتي مع عم أمين</li>
           </ul>
         </div>
 
@@ -1114,17 +1186,17 @@
             <h3>الاشتراك الشهري</h3>
             <div class="plan-radio-box"></div>
           </div>
+          <span class="plan-channel-tag all-channels">✓ متاح عبر إنستاباي و Google Play</span>
           <div class="plan-price-row">
-            <span class="plan-price-num">49.99</span>
+            <span class="plan-price-num">50</span>
             <span class="plan-price-period">ج.م / شهرياً</span>
           </div>
           <p class="plan-desc-note">
-            مرونة كاملة وتجديد شهر بشهر مع إمكانية الترقية للباقة السنوية في أي وقت.
+            مرونة كاملة وتجديد شهر بشهر مع إمكانية الترقية لأي باقة أطول في أي وقت.
           </p>
           <ul class="plan-features-mini">
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> النسخ السحابي المشفر للبيانات</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> توليد إيصالات السداد على واتساب</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> دعم الإدخال الصوتي الذكي مع عم أمين</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> تصدير كشوفات الحساب وملفات PDF</li>
           </ul>
         </div>
@@ -1473,8 +1545,9 @@
 
       // Handle URL parameters
       const urlParams = new URLSearchParams(window.location.search);
-      if (urlParams.get('plan') === 'monthly') {
-        selectPlan('monthly');
+      const paramPlan = urlParams.get('plan');
+      if (paramPlan === 'monthly' || paramPlan === 'six_months' || paramPlan === 'three_years') {
+        selectPlan(paramPlan);
       } else {
         selectPlan('yearly');
       }
@@ -1764,26 +1837,27 @@
       }
     }
 
+    const PLAN_CONFIG = {
+      three_years: { amount: '1300', display: '1,300 ج.م', title: 'باقة 3 سنوات المميزة (36 شهراً)', days: 1095, cardId: 'planCardThreeYears' },
+      yearly:      { amount: '500',  display: '500 ج.م',   title: 'الاشتراك السنوي الذهبي (VIP)',     days: 365,  cardId: 'planCardYearly' },
+      six_months:  { amount: '275',  display: '275 ج.م',   title: 'باقة نصف سنوية (6 شهور)',           days: 180,  cardId: 'planCardSixMonths' },
+      monthly:     { amount: '50',   display: '50 ج.م',    title: 'الاشتراك الشهري',                   days: 30,   cardId: 'planCardMonthly' }
+    };
+
     // Plan Selection
     function selectPlan(plan) {
-      currentPlan = plan;
-      const cardYearly = document.getElementById('planCardYearly');
-      const cardMonthly = document.getElementById('planCardMonthly');
-      const amountEl = document.getElementById('requiredAmountText');
+      const cfg = PLAN_CONFIG[plan] || PLAN_CONFIG.yearly;
+      currentPlan = PLAN_CONFIG[plan] ? plan : 'yearly';
+      currentAmount = cfg.amount;
+      currentPlanTitle = cfg.title;
 
-      if (plan === 'yearly') {
-        currentAmount = '499.99';
-        currentPlanTitle = 'الاشتراك السنوي الذهبي (VIP)';
-        if (cardYearly) cardYearly.classList.add('selected');
-        if (cardMonthly) cardMonthly.classList.remove('selected');
-        if (amountEl) amountEl.textContent = '499.99 ج.م';
-      } else {
-        currentAmount = '49.99';
-        currentPlanTitle = 'الاشتراك الشهري';
-        if (cardMonthly) cardMonthly.classList.add('selected');
-        if (cardYearly) cardYearly.classList.remove('selected');
-        if (amountEl) amountEl.textContent = '49.99 ج.م';
-      }
+      Object.keys(PLAN_CONFIG).forEach(key => {
+        const el = document.getElementById(PLAN_CONFIG[key].cardId);
+        if (el) el.classList.toggle('selected', key === currentPlan);
+      });
+
+      const amountEl = document.getElementById('requiredAmountText');
+      if (amountEl) amountEl.textContent = cfg.display;
       updateWhatsappLink();
     }
 
@@ -1903,9 +1977,9 @@ ${currentUser ? `- معرّف الحساب (UID): ${currentUser.uid}` : ''}
           try {
             const docKey = orderRef.replace('#', '').replace(/\//g, '_').trim();
             const now = Date.now();
-            const isYearly = currentPlan === 'yearly';
+            const planDays = (PLAN_CONFIG[currentPlan] || PLAN_CONFIG.yearly).days;
             const graceExpiry = now + (48 * 60 * 60 * 1000);
-            const planDurationMs = (isYearly ? 365 : 30) * 24 * 60 * 60 * 1000;
+            const planDurationMs = planDays * 24 * 60 * 60 * 1000;
 
             await firebase.firestore().collection('subscription_requests').doc(docKey).set({
               orderRef: orderRef,

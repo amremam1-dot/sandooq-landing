@@ -808,15 +808,35 @@
       </div>
 
       <div class="plan-buttons-grid">
+        <!-- 3 Years Button -->
+        <div class="plan-btn" id="btnPlanThreeYears" onclick="pickPlan('three_years')">
+          <span class="plan-badge-tag">👑 أوفر باقة • إنستاباي فقط</span>
+          <div class="plan-btn-name">
+            <span>باقة 3 سنوات</span>
+          </div>
+          <div class="plan-btn-price">1,300 جنيه</div>
+          <div class="plan-btn-sub">36 شهراً (توفير 500 جنيه)</div>
+        </div>
+
         <!-- Yearly Button -->
         <div class="plan-btn selected" id="btnPlanYearly" onclick="pickPlan('yearly')">
-          <span class="plan-badge-tag">⭐ الأوفر والمفضل للعمارات</span>
+          <span class="plan-badge-tag">⭐ الأكثر طلباً للعمارات</span>
           <div class="plan-btn-name">
             <span>الاشتراك السنوي</span>
             <span style="font-size: 1.3rem;">✓</span>
           </div>
           <div class="plan-btn-price">500 جنيه</div>
           <div class="plan-btn-sub">سنة كاملة (12 شهراً — توفير شهرين)</div>
+        </div>
+
+        <!-- 6 Months Button -->
+        <div class="plan-btn" id="btnPlanSixMonths" onclick="pickPlan('six_months')">
+          <span class="plan-badge-tag">⚡ إنستاباي فقط</span>
+          <div class="plan-btn-name">
+            <span>باقة 6 شهور</span>
+          </div>
+          <div class="plan-btn-price">275 جنيه</div>
+          <div class="plan-btn-sub">نصف سنة (توفير 25 جنيه)</div>
         </div>
 
         <!-- Monthly Button -->
@@ -1037,26 +1057,25 @@
       document.documentElement.style.setProperty('--easy-font-scale', currentScale);
     }
 
+    const EASY_PLANS = {
+      three_years: { amount: '1300', title: 'باقة 3 سنوات (36 شهراً)', display: '1,300 جنيه (3 سنوات)', btnId: 'btnPlanThreeYears' },
+      yearly:      { amount: '500',  title: 'الاشتراك السنوي (سنة كاملة)', display: '500 جنيه (سنة كاملة)', btnId: 'btnPlanYearly' },
+      six_months:  { amount: '275',  title: 'باقة 6 شهور (نصف سنة)', display: '275 جنيه (6 شهور)', btnId: 'btnPlanSixMonths' },
+      monthly:     { amount: '50',   title: 'الاشتراك الشهري', display: '50 جنيه (شهر واحد)', btnId: 'btnPlanMonthly' }
+    };
+
     // Pick Plan
     function pickPlan(plan) {
-      selectedPlan = plan;
-      const btnYearly = document.getElementById('btnPlanYearly');
-      const btnMonthly = document.getElementById('btnPlanMonthly');
+      const cfg = EASY_PLANS[plan] || EASY_PLANS.yearly;
+      selectedPlan = EASY_PLANS[plan] ? plan : 'yearly';
+      selectedAmount = cfg.amount;
+      selectedPlanTitle = cfg.title;
+      Object.keys(EASY_PLANS).forEach(k => {
+        const el = document.getElementById(EASY_PLANS[k].btnId);
+        if (el) el.classList.toggle('selected', k === selectedPlan);
+      });
       const amountDisp = document.getElementById('seniorAmountDisplay');
-
-      if (plan === 'yearly') {
-        selectedAmount = '499.99';
-        selectedPlanTitle = 'الاشتراك السنوي (سنة كاملة)';
-        btnYearly.classList.add('selected');
-        btnMonthly.classList.remove('selected');
-        amountDisp.textContent = '500 جنيه (سنة كاملة)';
-      } else {
-        selectedAmount = '49.99';
-        selectedPlanTitle = 'الاشتراك الشهري';
-        btnMonthly.classList.add('selected');
-        btnYearly.classList.remove('selected');
-        amountDisp.textContent = '50 جنيه (شهر واحد)';
-      }
+      if (amountDisp) amountDisp.textContent = cfg.display;
       updateWhatsappLinks();
     }
 
