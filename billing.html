@@ -972,29 +972,10 @@
 
     <!-- Hero Title -->
     <section class="billing-hero">
-      <div class="billing-hero-badge">
-        <span>⚡ تفعيل فوري مباشر بدون أي انتظار</span>
-      </div>
-      <h1>باقات الاشتراك والدفع الفوري (InstaPay)</h1>
+      <h1>الاشتراك والدفع عبر إنستاباي</h1>
       <p class="lead-text">
-        سجل دخولك أولاً بحسابك في التطبيق، وسدد عبر <strong>إنستاباي (InstaPay)</strong>، واضغط زر <strong>التفعيل التلقائي</strong> لفتح كافة المميزات فوراً بنظام الأمانة.
+        سجّل دخولك، اختر الباقة، حوّل عبر <strong>InstaPay</strong>، وفعّل اشتراكك فوراً.
       </p>
-
-      <div class="trust-badges-bar">
-        <span class="trust-badge-pill highlight">✓ تفعيل فوري بنظام الأمانة (مهلة 48 ساعة)</span>
-        <span class="trust-badge-pill">🔒 تحويل مباشر وآمن عبر شبكة IPN الرسمية</span>
-        <span class="trust-badge-pill">💬 دعم فني متاح دائماً عبر WhatsApp</span>
-      </div>
-
-      <!-- Quick Switch to Easy Mode Button -->
-      <div style="margin-top: 20px;">
-        <a href="./billing-easy.html" class="easy-mode-banner">
-          <span class="easy-mode-icon">👓</span>
-          <span class="easy-mode-text">
-            تفضّل خطوات أوضح بخط كبير ومبسط؟ <strong>الانتقال إلى الوضع الميسر (لكبار السن)</strong> ←
-          </span>
-        </a>
-      </div>
     </section>
 
     <!-- STEP 1: LOG IN FIRST -->
@@ -1002,17 +983,13 @@
       <div class="step-card-header">
         <div class="step-number-circle" id="step1Circle">١</div>
         <div>
-          <h2>تسجيل الدخول بحسابك في التطبيق أولاً</h2>
-          <p>لربط وتفعيل الاشتراك تلقائياً بنفس حسابك المسجل على الهاتف</p>
+          <h2>تسجيل الدخول</h2>
+          <p>بحسابك المسجل في التطبيق</p>
         </div>
       </div>
 
       <!-- State A: Not Logged In -->
       <div id="authLoggedOutBox" class="auth-login-box">
-        <p style="font-size: 0.95rem; color: var(--text-light); margin-bottom: 16px;">
-          اختر حساب Google المسجل به على هاتفك للدخول السريع بضغطة زر واحدة:
-        </p>
-
         <!-- 1-Click Google Sign In (Primary Recommended) -->
         <button type="button" class="btn-google-auth-big" id="btnGoogleSignIn" onclick="handleGoogleSignIn()">
           <svg viewBox="0 0 24 24">
@@ -1021,15 +998,15 @@
             <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
             <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
           </svg>
-          <span id="btnGoogleText">الدخول السريع بحساب Google</span>
+          <span id="btnGoogleText">الدخول بحساب Google</span>
         </button>
 
         <div class="auth-or-divider">
-          <span>أو الدخول بالبريد وكلمة المرور</span>
+          <span>أو</span>
         </div>
 
         <button type="button" class="email-login-toggle-btn" onclick="toggleEmailLoginForm()">
-          تسجيل الدخول بالبريد وكلمة المرور
+          الدخول بالبريد وكلمة المرور
         </button>
 
         <!-- Optional Email & Password Form -->
@@ -1037,7 +1014,7 @@
           <div id="authMsgBanner" class="auth-msg-banner"></div>
 
           <div class="form-group-clean">
-            <label for="authEmailInput">البريد الإلكتروني في التطبيق</label>
+            <label for="authEmailInput">البريد الإلكتروني</label>
             <input type="email" id="authEmailInput" class="form-input-clean" placeholder="name@gmail.com" dir="ltr" />
           </div>
 
@@ -1056,23 +1033,15 @@
           </div>
         </div>
 
-        <div class="auth-or-divider" style="margin-top: 22px;">
-          <span>أو التحقق بالبريد فقط بدون تسجيل دخول</span>
-        </div>
-
         <!-- Option: Quick Email Verification without Password -->
-        <div class="quick-email-verify-box" id="quickEmailVerifyBox">
-          <div style="display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 6px;">
-            <span style="font-size: 1.15rem;">✉️</span>
-            <strong style="font-size: 0.95rem; color: var(--text-main);">التحقق السريع بالبريد الإلكتروني فقط</strong>
-          </div>
+        <div class="quick-email-verify-box" id="quickEmailVerifyBox" style="margin-top: 18px;">
           <p style="font-size: 0.86rem; color: var(--text-muted); margin: 0 0 10px;">
-            إذا لم تتمكن من تسجيل الدخول الآن، اكتب فقط البريد المسجل به على الهاتف وسنتأكد فوراً من وجود حسابك:
+            أو اكتب بريدك المسجل في التطبيق للتحقق السريع بدون كلمة مرور:
           </p>
           <div class="quick-email-input-row">
             <input type="email" id="quickCheckEmailInput" class="form-input-clean" placeholder="name@gmail.com" dir="ltr" />
             <button type="button" class="btn-quick-verify" id="btnQuickVerifyEmail" onclick="handleQuickEmailCheck()">
-              <span id="btnQuickVerifyText">التحقق من البريد 🔍</span>
+              <span id="btnQuickVerifyText">تحقق 🔍</span>
             </button>
           </div>
           <div id="quickEmailResultBanner" class="quick-email-result-banner" style="display: none;"></div>
@@ -1093,7 +1062,7 @@
           </div>
           <div style="display: flex; align-items: center; gap: 10px;">
             <span style="background: rgba(16, 185, 129, 0.2); color: var(--secondary-color); font-size: 0.8rem; font-weight: 700; padding: 4px 10px; border-radius: var(--radius-full);">
-              ✓ حساب متصل وموثق
+              ✓ حساب متصل
             </span>
             <button type="button" class="btn-signout-subtle" onclick="handleSignOut()">
               تبديل الحساب
@@ -1108,97 +1077,65 @@
       <div class="step-card-header">
         <div class="step-number-circle">٢</div>
         <div>
-          <h2>اختر باقة الاشتراك</h2>
-          <p>حدد باقة عمارتك المفضلة (يمكنك تغيير الباقة في أي وقت)</p>
+          <h2>اختر الباقة</h2>
+          <p>كل الباقات تشمل كافة المميزات: المزامنة السحابية، إيصالات واتساب، التقارير، وعم أمين</p>
         </div>
       </div>
 
       <div class="plans-selection-grid">
         <!-- 3 Years VIP Plan (InstaPay Exclusive) -->
         <div class="plan-option-card" id="planCardThreeYears" onclick="selectPlan('three_years')">
-          <div class="plan-badge-top badge-gold">👑 الأعلى توفيراً (وفر 500 ج.م)</div>
+          <div class="plan-badge-top badge-gold">👑 وفر 500 ج.م</div>
           <div class="plan-header-row">
-            <h3>باقة 3 سنوات المميزة</h3>
+            <h3>3 سنوات</h3>
             <div class="plan-radio-box"></div>
           </div>
-          <span class="plan-channel-tag instapay-only">⚡ حصرية عبر إنستاباي فقط</span>
           <div class="plan-price-row">
             <span class="plan-price-num">1,300</span>
-            <span class="plan-price-period">ج.م / 3 سنوات (36 شهراً)</span>
+            <span class="plan-price-period">ج.م / 3 سنوات</span>
           </div>
-          <p class="plan-desc-note">
-            تعادل ~36.1 ج.م شهرياً فقط — راحة بال 3 سنوات كاملة بتوفير 10 شهور!
-          </p>
-          <ul class="plan-features-mini">
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> مزامنة سحابية غير محدودة ومشفرة</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> كافة مميزات عم أمين وإيصالات واتساب</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> أولوية قصوى في الدعم الفني والتحديثات</li>
-          </ul>
+          <p class="plan-desc-note" style="margin-bottom: 0;">~36 ج.م شهرياً • إنستاباي فقط</p>
         </div>
 
         <!-- Yearly VIP Plan -->
         <div class="plan-option-card selected" id="planCardYearly" onclick="selectPlan('yearly')">
-          <div class="plan-badge-top">🔥 الأكثر طلباً (وفر شهرين مجاناً)</div>
+          <div class="plan-badge-top">🔥 الأكثر طلباً</div>
           <div class="plan-header-row">
-            <h3>الاشتراك السنوي الذهبي (VIP)</h3>
+            <h3>سنوي (VIP)</h3>
             <div class="plan-radio-box"></div>
           </div>
-          <span class="plan-channel-tag all-channels">✓ متاح عبر إنستاباي و Google Play</span>
           <div class="plan-price-row">
             <span class="plan-price-num">500</span>
-            <span class="plan-price-period">ج.م / سنة (12 شهراً)</span>
+            <span class="plan-price-period">ج.م / سنة</span>
           </div>
-          <p class="plan-desc-note">
-            تعادل ~41.6 ج.م شهرياً — الحل الأفضل لمعظم العمارات (توفير 100 ج.م).
-          </p>
-          <ul class="plan-features-mini">
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> مزامنة سحابية غير محدودة ومشفرة</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> إيصالات ومطالبات واتساب الرسمية</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> تقارير PDF وإكسيل وذكاء اصطناعي متكامل</li>
-          </ul>
+          <p class="plan-desc-note" style="margin-bottom: 0;">~42 ج.م شهرياً • وفر شهرين</p>
         </div>
 
         <!-- 6 Months Plan (InstaPay Exclusive) -->
         <div class="plan-option-card" id="planCardSixMonths" onclick="selectPlan('six_months')">
-          <div class="plan-badge-top badge-instapay">⚡ وفر 25 ج.م • إنستاباي فقط</div>
+          <div class="plan-badge-top badge-instapay">وفر 25 ج.م</div>
           <div class="plan-header-row">
-            <h3>باقة نصف سنوية (6 شهور)</h3>
+            <h3>6 شهور</h3>
             <div class="plan-radio-box"></div>
           </div>
-          <span class="plan-channel-tag instapay-only">⚡ حصرية عبر إنستاباي فقط</span>
           <div class="plan-price-row">
             <span class="plan-price-num">275</span>
             <span class="plan-price-period">ج.م / 6 شهور</span>
           </div>
-          <p class="plan-desc-note">
-            تعادل ~45.8 ج.م شهرياً — خيار اقتصادي مرن لنصف سنة بدون تجديد شهري.
-          </p>
-          <ul class="plan-features-mini">
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> النسخ السحابي المشفر للبيانات</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> إيصالات واتساب وتقارير PDF وإكسيل</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> دعم الإدخال الصوتي مع عم أمين</li>
-          </ul>
+          <p class="plan-desc-note" style="margin-bottom: 0;">~46 ج.م شهرياً • إنستاباي فقط</p>
         </div>
 
         <!-- Monthly Plan -->
         <div class="plan-option-card" id="planCardMonthly" onclick="selectPlan('monthly')">
           <div class="plan-header-row">
-            <h3>الاشتراك الشهري</h3>
+            <h3>شهري</h3>
             <div class="plan-radio-box"></div>
           </div>
-          <span class="plan-channel-tag all-channels">✓ متاح عبر إنستاباي و Google Play</span>
           <div class="plan-price-row">
             <span class="plan-price-num">50</span>
-            <span class="plan-price-period">ج.م / شهرياً</span>
+            <span class="plan-price-period">ج.م / شهر</span>
           </div>
-          <p class="plan-desc-note">
-            مرونة كاملة وتجديد شهر بشهر مع إمكانية الترقية لأي باقة أطول في أي وقت.
-          </p>
-          <ul class="plan-features-mini">
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> النسخ السحابي المشفر للبيانات</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> توليد إيصالات السداد على واتساب</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> تصدير كشوفات الحساب وملفات PDF</li>
-          </ul>
+          <p class="plan-desc-note" style="margin-bottom: 0;">تجديد شهري مرن</p>
         </div>
       </div>
     </section>
@@ -1208,8 +1145,8 @@
       <div class="step-card-header">
         <div class="step-number-circle" style="background: #5a1d96;">٣</div>
         <div>
-          <h2>التحويل عبر إنستاباي (InstaPay)</h2>
-          <p>حوّل قيمة الباقة لحساب الدفع الرسمي بضغطة زر واحدة</p>
+          <h2>التحويل عبر InstaPay</h2>
+          <p>حوّل المبلغ المطلوب للحساب التالي</p>
         </div>
       </div>
 
@@ -1217,41 +1154,40 @@
         <div class="instapay-top-row">
           <div style="display: flex; align-items: center; gap: 10px;">
             <span class="instapay-logo-pill">InstaPay</span>
-            <span style="font-weight: 700; font-size: 0.95rem;">تحويل لحظي مباشر ⚡</span>
+            <span style="font-weight: 700; font-size: 0.95rem;">تحويل لحظي ⚡</span>
           </div>
-          <span class="instapay-ipn-tag">شبكة المدفوعات اللحظية IPN</span>
         </div>
 
         <label style="display:block; font-size:0.85rem; color:rgba(255,255,255,0.85); margin-bottom:6px;">
-          عنوان الدفع اللحظي الرسمي (IPA):
+          عنوان الدفع (IPA):
         </label>
         <div class="ipa-copy-box">
           <span class="ipa-address-text" id="ipaAddressDisplay">amremam@instapay</span>
           <button type="button" class="btn-copy-ipa" onclick="copyIpaAddress()">
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-            <span>نسخ العنوان</span>
+            <span>نسخ</span>
           </button>
         </div>
 
         <div class="instapay-meta-grid">
           <div class="instapay-meta-item">
-            <span>اسم المستلم المعتمد:</span>
+            <span>المستلم:</span>
             <strong style="color: #ffd700;">Amr Mohamed</strong>
           </div>
           <div class="instapay-meta-item">
-            <span>المبلغ المطلوب سداده:</span>
+            <span>المبلغ المطلوب:</span>
             <strong style="color: #ffd700; font-size: 1.15rem;" id="requiredAmountText">499.99 ج.م</strong>
           </div>
         </div>
 
         <a href="ipn://S/amremam/instapay/1kWbWN" class="btn-open-instapay-app">
           <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-          <span>فتح تطبيق InstaPay والتحويل فوراً ⚡</span>
+          <span>فتح تطبيق InstaPay ⚡</span>
         </a>
       </div>
 
-      <p style="font-size: 0.86rem; color: var(--text-muted); margin: 12px 0 0; text-align: center;">
-        💡 <em>يمكنك أيضاً التحويل من أي محفظة إلكترونية (فودافون كاش، أورنج، اتصالات، وي كاش) باختيار التحويل لعنوان إنستاباي.</em>
+      <p style="font-size: 0.85rem; color: var(--text-muted); margin: 10px 0 0; text-align: center;">
+        💡 متاح التحويل أيضاً من أي محفظة إلكترونية (فودافون، أورنج، اتصالات، وي) لإنستاباي.
       </p>
     </section>
 
@@ -1260,25 +1196,18 @@
       <div class="step-card-header">
         <div class="step-number-circle" style="background: #10b981;">٤</div>
         <div>
-          <h2>تفعيل الاشتراك الفوري التلقائي</h2>
-          <p>اكتب رقم هاتف المحول واضغط زر التفعيل التلقائي بالأسفل</p>
+          <h2>تفعيل الاشتراك</h2>
+          <p>أدخل رقم هاتفك واضغط تفعيل (مرجع: <strong style="color: var(--accent-color); font-family: monospace;" id="displayOrderRef">#IPN-26-XXXXX</strong>)</p>
         </div>
       </div>
 
-      <div style="margin-bottom: 16px;">
-        <span style="font-size: 0.88rem; color: var(--text-muted);">
-          رقم مرجع الفاتورة: <strong style="color: var(--accent-color); font-family: monospace;" id="displayOrderRef">#IPN-26-XXXXX</strong>
-        </span>
-      </div>
-
       <div class="form-group-clean">
-        <label for="inputPayerPhone">رقم الواتساب / هاتف صاحب التحويل <span style="color:var(--danger-color)">*</span></label>
+        <label for="inputPayerPhone">رقم الهاتف / الواتساب <span style="color:var(--danger-color)">*</span></label>
         <input type="tel" id="inputPayerPhone" class="form-input-clean" placeholder="010XXXXXXXX" required dir="ltr" />
-        <span style="font-size:0.78rem; color:var(--text-muted)">لربط وتأكيد الحوالة البنكية وإرسال إشعار التفعيل</span>
       </div>
 
-      <div class="form-group-clean" style="margin-bottom: 24px;">
-        <label for="inputPayerName">اسم أمين الصندوق أو اسم العقار (اختياري)</label>
+      <div class="form-group-clean" style="margin-bottom: 20px;">
+        <label for="inputPayerName">الاسم أو اسم العمارة (اختياري)</label>
         <input type="text" id="inputPayerName" class="form-input-clean" placeholder="مثال: م. أحمد - عمارة الياسمين" />
       </div>
 
@@ -1287,17 +1216,17 @@
         <!-- 1. PRIMARY AUTOMATIC ACTIVATION BUTTON -->
         <button type="button" class="btn-activate-primary" id="btnActivateInstant" onclick="handleInstantActivation()">
           <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-          <span id="btnActivateText">⚡ تفعيل الاشتراك تلقائياً الآن في النظام</span>
+          <span id="btnActivateText">⚡ تفعيل الاشتراك الآن</span>
         </button>
 
-        <p style="font-size: 0.85rem; color: var(--text-muted); text-align: center; margin: 0;">
-          🔒 <strong>نظام الأمانة المعتمد:</strong> يمنحك النظام تفعيلاً فورياً ومهلة سماح لمدة 48 ساعة بمجرد الضغط ريثما يتم تأكيد الحوالة.
+        <p style="font-size: 0.84rem; color: var(--text-muted); text-align: center; margin: 0;">
+          🔒 تفعيل فوري بنظام الأمانة (مهلة 48 ساعة لحين تأكيد التحويل).
         </p>
 
         <!-- 2. SECONDARY WHATSAPP BACKUP BUTTON -->
         <a href="https://wa.me/201556934345" target="_blank" rel="noopener noreferrer" class="btn-whatsapp-secondary" id="btnWhatsappShare">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/></svg>
-          <span>💬 أو تأكيد التحويل عبر WhatsApp مع الدعم الفني</span>
+          <span>💬 أو تأكيد التحويل عبر واتساب</span>
         </a>
       </div>
     </section>
@@ -1307,11 +1236,11 @@
       <div class="success-icon-circle">
         <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
       </div>
-      <h2 style="font-size: 1.7rem; font-weight: 800; color: var(--text-main); margin-bottom: 10px;">
-        🎉 تم تسجيل وتفعيل اشتراكك بنجاح!
+      <h2 style="font-size: 1.6rem; font-weight: 800; color: var(--text-main); margin-bottom: 10px;">
+        🎉 تم تفعيل اشتراكك بنجاح!
       </h2>
-      <p style="font-size: 1.02rem; color: var(--text-light); line-height: 1.75; margin-bottom: 22px;" id="successMsgText">
-        شكراً لاشتراكك في تطبيق صندوق العمارة. تم تفعيل حسابك فورياً بنظام الأمانة ريثما يتم مراجعة وتأكيد الحوالة البنكية من قِبل الإدارة.
+      <p style="font-size: 1rem; color: var(--text-light); line-height: 1.7; margin-bottom: 20px;" id="successMsgText">
+        تم تفعيل حسابك فورياً بنظام الأمانة لحين مراجعة التحويل.
       </p>
 
       <div style="background: var(--card-bg-subtle); border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 14px 18px; text-align: right; max-width: 520px; margin: 0 auto 24px;">
@@ -1331,10 +1260,10 @@
 
       <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px;">
         <a href="https://play.google.com/store/apps/details?id=com.amrem.sandooqelamara" class="button primary" style="padding: 12px 24px;">
-          فتح تطبيق صندوق العمارة 🚀
+          فتح التطبيق 🚀
         </a>
         <a href="https://wa.me/201556934345" target="_blank" rel="noopener noreferrer" class="button secondary" id="btnSuccessWhatsapp" style="padding: 12px 20px;">
-          مشاركة إشعار التحويل على واتساب 💬
+          إرسال إشعار على واتساب 💬
         </a>
       </div>
     </div>
