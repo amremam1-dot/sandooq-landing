@@ -1186,9 +1186,41 @@
         </a>
       </div>
 
-      <p style="font-size: 0.85rem; color: var(--text-muted); margin: 10px 0 0; text-align: center;">
-        💡 متاح التحويل أيضاً من أي محفظة إلكترونية (فودافون، أورنج، اتصالات، وي) لإنستاباي.
-      </p>
+      <!-- Secondary Option: Mobile Wallet (Collapsed by default, gated by user phone) -->
+      <div style="margin-top: 14px; text-align: center;">
+        <button type="button" id="btnToggleWalletOption" onclick="toggleWalletOption()" style="background: none; border: 1px dashed var(--border-color); color: var(--text-muted); padding: 8px 16px; border-radius: var(--radius-full); font-size: 0.85rem; font-weight: 600; cursor: pointer; font-family: inherit; transition: var(--transition);">
+          📱 أو الدفع عبر محفظة إلكترونية (فودافون / أورنج / اتصالات / وي) ▾
+        </button>
+
+        <div id="walletSecondaryBox" style="display: none; margin-top: 14px; background: var(--card-bg-subtle); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 18px; text-align: right;">
+          <div id="walletGateSection">
+            <p style="font-size: 0.88rem; color: var(--text-light); margin: 0 0 10px; font-weight: 600;">
+              أدخل رقم هاتفك أولاً لإظهار رقم المحفظة للتحويل:
+            </p>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <input type="tel" id="walletGatePhoneInput" class="form-input-clean" placeholder="010XXXXXXXX" dir="ltr" style="flex: 1; min-width: 180px; margin: 0;" />
+              <button type="button" class="button primary" onclick="revealWalletNumber()" style="padding: 10px 18px; font-size: 0.9rem; white-space: nowrap;">
+                إظهار الرقم 🔓
+              </button>
+            </div>
+            <div id="walletGateError" style="display: none; color: #fca5a5; font-size: 0.82rem; margin-top: 8px;"></div>
+          </div>
+
+          <div id="walletRevealedSection" style="display: none;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; flex-wrap: wrap; gap: 8px;">
+              <span style="font-size: 0.86rem; color: var(--text-muted);">رقم المحفظة للتحويل (فودافون / أي محفظة):</span>
+              <span style="font-size: 0.86rem; color: var(--secondary-color); font-weight: 700;">المطلوب: <span id="walletRequiredAmountText">499.99 ج.م</span></span>
+            </div>
+            <div class="ipa-copy-box" style="background: var(--card-bg); border-color: var(--border-color); margin-bottom: 0;">
+              <span class="ipa-address-text" id="walletNumberDisplay" dir="ltr" style="color: var(--text-main); letter-spacing: 1px;"></span>
+              <button type="button" class="btn-copy-ipa" onclick="copyWalletNumber()">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span>نسخ</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- STEP 4: AUTOMATIC INSTANT ACTIVATION (PRIMARY) -->
@@ -1787,6 +1819,8 @@
 
       const amountEl = document.getElementById('requiredAmountText');
       if (amountEl) amountEl.textContent = cfg.display;
+      const walletAmountEl = document.getElementById('walletRequiredAmountText');
+      if (walletAmountEl) walletAmountEl.textContent = cfg.display;
       updateWhatsappLink();
     }
 
@@ -1809,9 +1843,92 @@
       }
     }
 
+    let selectedPaymentChannel = 'INSTAPAY';
+
+    function toggleWalletOption() {
+      const box = document.getElementById('walletSecondaryBox');
+      if (!box) return;
+      const isHidden = box.style.display === 'none' || !box.style.display;
+      box.style.display = isHidden ? 'block' : 'none';
+      if (isHidden) {
+        const existingPhone = (document.getElementById('inputPayerPhone')?.value || '').trim();
+        const gateInput = document.getElementById('walletGatePhoneInput');
+        if (existingPhone && gateInput && !gateInput.value) {
+          gateInput.value = existingPhone;
+        }
+      }
+    }
+
+    function normalizeDigits(str) {
+      return str.replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\s+/g, '');
+    }
+
+    function getWalletNum() {
+      return ['010', '3333', '2272'].join('');
+    }
+
+    function revealWalletNumber() {
+      const gateInput = document.getElementById('walletGatePhoneInput');
+      const errEl = document.getElementById('walletGateError');
+      const rawPhone = normalizeDigits((gateInput?.value || '').trim());
+
+      if (!/^01[0125][0-9]{8}$/.test(rawPhone)) {
+        if (errEl) {
+          errEl.textContent = 'يرجى إدخال رقم هاتف مصري صحيح (11 رقم يبدأ بـ 01) أولاً.';
+          errEl.style.display = 'block';
+        }
+        gateInput?.focus();
+        return;
+      }
+
+      if (errEl) errEl.style.display = 'none';
+      selectedPaymentChannel = 'WALLET';
+
+      const payerPhoneInput = document.getElementById('inputPayerPhone');
+      if (payerPhoneInput) payerPhoneInput.value = rawPhone;
+
+      const displayEl = document.getElementById('walletNumberDisplay');
+      if (displayEl) displayEl.textContent = getWalletNum();
+
+      const gateSection = document.getElementById('walletGateSection');
+      const revealedSection = document.getElementById('walletRevealedSection');
+      if (gateSection) gateSection.style.display = 'none';
+      if (revealedSection) revealedSection.style.display = 'block';
+
+      updateWhatsappLink();
+    }
+
+    function copyWalletNumber() {
+      const num = getWalletNum();
+      const showWalletToast = () => {
+        const toast = document.getElementById('copyToast');
+        if (!toast) return;
+        const span = toast.querySelector('span');
+        if (span) span.textContent = `تم نسخ رقم المحفظة (${num}) بنجاح 📋`;
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 2600);
+      };
+      const fallbackCopyNum = () => {
+        const temp = document.createElement('textarea');
+        temp.value = num;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+        showWalletToast();
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(num).then(showWalletToast).catch(fallbackCopyNum);
+      } else {
+        fallbackCopyNum();
+      }
+    }
+
     function showCopyToast() {
       const toast = document.getElementById('copyToast');
       if (toast) {
+        const span = toast.querySelector('span');
+        if (span) span.textContent = 'تم نسخ عنوان إنستاباي (amremam@instapay) بنجاح 📋';
         toast.classList.add('show');
         setTimeout(function () { toast.classList.remove('show'); }, 3000);
       }
@@ -1823,7 +1940,8 @@
       const name = (document.getElementById('inputPayerName')?.value || '').trim();
       const email = currentUser ? currentUser.email : '';
 
-      const text = `السلام عليكم، قمت بتحويل اشتراك تطبيق صندوق العمارة عبر إنستاباي:
+      const channelLabel = selectedPaymentChannel === 'WALLET' ? 'محفظة إلكترونية' : 'إنستاباي';
+      const text = `السلام عليكم، قمت بتحويل اشتراك تطبيق صندوق العمارة عبر ${channelLabel}:
 - رقم الفاتورة: ${orderRef}
 - الباقة: ${currentPlanTitle}
 - المبلغ: ${currentAmount} ج.م
