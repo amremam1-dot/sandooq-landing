@@ -691,7 +691,7 @@
         <span class="stat-ribbon-label">إصداراً تراكمياً</span>
       </div>
       <div class="stat-ribbon-card">
-        <span class="stat-ribbon-number accent">44</span>
+        <span class="stat-ribbon-number accent">45</span>
         <span class="stat-ribbon-label">مرحلة تطوير رئيسية</span>
       </div>
       <div class="stat-ribbon-card">
@@ -717,7 +717,7 @@
     </div>
 
     <div class="filter-chips">
-      <button class="filter-chip active" data-filter="all">جميع المراحل (44)</button>
+      <button class="filter-chip active" data-filter="all">جميع المراحل (45)</button>
       <button class="filter-chip" data-filter="accounting">المحاسبة والمتأخرات</button>
       <button class="filter-chip" data-filter="ai">عم أمين والذكاء الاصطناعي</button>
       <button class="filter-chip" data-filter="excel">الإكسيل والتقارير</button>
@@ -729,8 +729,47 @@
   <!-- Timeline Stages Container -->
   <main class="timeline-container" id="timelineList">
 
+                <!-- Phase 45 (v1.0.253 Field Enhancements) -->
+    <article class="milestone-item featured" data-category="accounting excel ux">
+      <div class="milestone-node"></div>
+      <div class="milestone-card">
+        <div class="milestone-header">
+          <div class="milestone-title-group">
+            <span class="version-tag green">v1.0.253</span>
+            <h2 class="milestone-title">تخصيص أذكى لكشف المتأخرات: فصل متأخرات المشاريع الخاصة عن الاشتراك الشهري، تفصيل مصادر المديونية، وطباعة الكشف في صفحة واحدة بالتوقيع الرسمي</h2>
+          </div>
+          <span class="phase-badge">المرحلة 45 (الإصدار الأحدث الحالي)</span>
+        </div>
+
+        <p class="milestone-lead">
+          ترقية عملية جديدة في خدمة أمين الصندوق، الملاك، وسكان العمارة تمنح كشف المتأخرات مرونة ووضوحاً كاملاً عند المراجعة الشهرية أو النشر على جروب العمارة: الآن يمكنك بلمسة واحدة فصل متأخرات المشاريع الخاصة (مثل تطوير المدخل أو صيانة المصعد الكبرى) عن متأخرات الاشتراك الشهري المعتادة لتظهر كل مطالبة في سياقها الواضح دون خلط، مع عرض تفصيل فوري لمصادر المديونية أسفل الإجمالي وخيارات طباعة الكشف في صفحة PDF واحدة متناسقة مع توقيع الاعتماد الرسمي.
+        </p>
+
+        <ul class="features-list">
+          <li class="feature-point">
+            <svg class="feature-point-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+            <div>
+              <strong>فصل أو تضمين متأخرات المشاريع الخاصة بلمسة واحدة («تخصيص كشف المتأخرات ⚙️» 🏗️):</strong> مفتاح تبديل جديد «تضمين متأخرات المشاريع الخاصة» داخل نافذة تخصيص كشف المتأخرات؛ أوقفه لعرض وطباعة متأخرات الصيانة والاشتراكات الشهرية فقط دون أقساط المشاريع الخاصة، أو فعّله لجمع كافة المستحقات في كشف شامل واحد—وينعكس اختيارك فوراً على شاشة الكشف وملف الـ PDF وصورة الكشف المعدّة للمشاركة عبر الواتساب.
+            </div>
+          </li>
+          <li class="feature-point">
+            <svg class="feature-point-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+            <div>
+              <strong>تفصيل فوري لمصادر المتأخرات في ملخص الكشف (📊💡):</strong> أسفل إجمالي المتأخرات التراكمية في كارت الملخص العلوي، يظهر الآن سطر تفنيد واضح يوزع المبلغ بدقة بين (متأخرات الصيانة الشهرية، مستحقات المشاريع الخاصة، والمديونيات السابقة بالمقطوعية) ليتعرف أمين الصندوق والملاك من النظرة الأولى على مصدر كل جنيه مستحق دون أي لبس.
+            </div>
+          </li>
+          <li class="feature-point">
+            <svg class="feature-point-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+            <div>
+              <strong>التحكم في التوقيع الرسمي واحتواء كشف المتأخرات في صفحة PDF واحدة (✍️📄):</strong> أضيفت خيارات «توقيع أمين الصندوق والاعتماد» و«احتواء التقرير في صفحة واحدة» مباشرة داخل نافذة «تخصيص كشف المتأخرات ⚙️»؛ لتخرج كشوف الـ PDF المعدّة للتعليق بمدخل العمارة أو مشاركتها في اجتماعات السكان أنيقة ومكتملة في ورقة واحدة وبخاتمة الاعتماد الرسمية متى رغبت.
+            </div>
+          </li>
+        </ul>
+      </div>
+    </article>
+
                 <!-- Phase 44 (v1.0.253) -->
-    <article class="milestone-item featured" data-category="ai accounting operations ux">
+    <article class="milestone-item" data-category="ai accounting operations ux">
       <div class="milestone-node"></div>
       <div class="milestone-card">
         <div class="milestone-header">
@@ -738,7 +777,7 @@
             <span class="version-tag green">v1.0.253</span>
             <h2 class="milestone-title">قارئ الفواتير الورقية بالكاميرا مع «عم أمين»، أزرار الإجراءات الفورية داخل المحادثة، وتوسيع صلاحيات لجنة المراجعة</h2>
           </div>
-          <span class="phase-badge">المرحلة 44 (الإصدار الأحدث الحالي)</span>
+          <span class="phase-badge">المرحلة 44</span>
         </div>
 
         <p class="milestone-lead">
@@ -3344,7 +3383,7 @@
         <ul>
           <li><a href="./download.html" style="color: var(--primary-light); font-weight: 800;">تحميل التطبيق (Google Play) 📲</a></li>
           <li><a href="./billing.html">الاشتراكات والدفع الإلكتروني</a></li>
-          <li><a href="./updates.html">سجل التحديثات الشامل</a></li>
+          <li><a href="./updates.html">سجل ميزات وتحديثات التطبيق (v1.0.253)</a></li>
           <li><a href="./#reviews">آراء وتقييمات المستخدمين</a></li>
           <li><a href="./thanks.html">لوحة الشرف والامتنان</a></li>
           <li><a href="./manuals/Sandooq_ElAmara_User_Manual_AR.pdf" download="Sandooq_ElAmara_User_Manual_AR.pdf">دليل الاستخدام والتشغيل (PDF)</a></li>
@@ -3358,7 +3397,7 @@
     <div class="sub-footer-bar">
       <div class="sub-footer-copy">
         <span>© 2026 تطبيق صندوق العمارة (Sandooq El-Amara) — جميع الحقوق محفوظة.</span>
-        <span class="site-version-pill">v1.0.221</span>
+        <span class="site-version-pill">v1.0.253</span>
       </div>
 
       <div class="sub-footer-legal">
