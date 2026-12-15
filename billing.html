@@ -1996,31 +1996,39 @@ ${currentUser ? `- معرّف الحساب (UID): ${currentUser.uid}` : ''}
       try {
         let isSuccess = false;
         let responseMsg = '';
+        let apiErrorMsg = '';
 
         // 1. Try API Endpoint
         try {
           let headers = { 'Content-Type': 'application/json' };
-          const token = await currentUser.getIdToken();
-          if (token) headers['Authorization'] = `Bearer ${token}`;
+          if (typeof currentUser.getIdToken === 'function') {
+            try {
+              const token = await currentUser.getIdToken();
+              if (token) headers['Authorization'] = `Bearer ${token}`;
+            } catch (tokenErr) {
+              console.warn('getIdToken failed, continuing without Bearer token:', tokenErr);
+            }
+          }
 
           const res = await fetch(API_ENDPOINT, {
             method: 'POST',
             headers: headers,
             body: JSON.stringify(payload)
           });
-          if (res.ok) {
-            const data = await res.json();
-            if (data && data.success) {
-              isSuccess = true;
-              responseMsg = data.message || '';
-            }
+          let data = null;
+          try { data = await res.json(); } catch (_) {}
+          if (res.ok && data && data.success) {
+            isSuccess = true;
+            responseMsg = data.message || '';
+          } else if (data && data.error) {
+            apiErrorMsg = data.error;
           }
         } catch (apiErr) {
           console.warn('API call failed, fallback to Firestore:', apiErr);
         }
 
-        // 2. Direct Firestore Fallback
-        if (!isSuccess && typeof firebase !== 'undefined' && firebase.firestore) {
+        // 2. Direct Firestore Fallback (only if API did not explicitly reject the order)
+        if (!isSuccess && !apiErrorMsg && typeof firebase !== 'undefined' && firebase.firestore) {
           try {
             const docKey = orderRef.replace('#', '').replace(/\//g, '_').trim();
             const now = Date.now();
@@ -2046,10 +2054,21 @@ ${currentUser ? `- معرّف الحساب (UID): ${currentUser.uid}` : ''}
             }, { merge: true });
 
             isSuccess = true;
-            responseMsg = `تم تفعيل حسابك فورياً بنظام الأمانة (${orderRef})!`;
+            responseMsg = `تم تسجيل طلب اشتراكك (${orderRef}) بنجاح وسيتم مراجعته وتفعيله فوراً!`;
           } catch (fsErr) {
             console.error('Firestore write error:', fsErr);
           }
+        }
+
+        if (!isSuccess) {
+          updateWhatsappLink();
+          const errText = apiErrorMsg
+            ? `⚠️ ${apiErrorMsg}`
+            : '⚠️ تعذر تسجيل التفعيل التلقائي الآن بسبب مشكلة في الاتصال بالخادم. يمكنك المحاولة مرة أخرى أو إرسال الإشعار عبر واتساب لتفعيل اشتراكك فوراً.';
+          alert(errText);
+          if (btn) btn.disabled = false;
+          if (btnText) btnText.textContent = '⚡ تفعيل الاشتراك الآن';
+          return;
         }
 
         // Show Success Box
