@@ -1,0 +1,24 @@
+{
+  "name": "بوابة الساكن — صندوق العمارة",
+  "short_name": "شقتي",
+  "description": "متابعة حساب الشقة وإيصالات السداد والإعلانات والتصويت الحي مباشرة من المتصفح لجميع السكان (آيفون، أندرويد، والكمبيوتر).",
+  "start_url": "/resident/",
+  "scope": "/resident/",
+  "display": "standalone",
+  "dir": "rtl",
+  "lang": "ar",
+  "background_color": "#0b1120",
+  "theme_color": "#1e3a8a",
+  "icons": [
+    {
+      "src": "/assets/sandooq-logo.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

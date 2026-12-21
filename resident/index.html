@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#1e3a8a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="شقتي" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="description" content="بوابة الساكن السريعة من صندوق العمارة — تابع حساب شقتك وإيصالاتك وإعلانات العمارة والتصويت الحي من آيفون أو أندرويد أو الكمبيوتر بدون تثبيت تطبيق." />
+  <title>بوابة الساكن | صندوق العمارة</title>
+
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/sandooq-logo.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
+  <link rel="manifest" href="/resident/manifest.webmanifest" />
+  <link rel="preload" href="/assets/fonts/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/cairo-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/resident/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar no-print">
+      <div class="topbar-inner">
+        <a href="/resident/" class="brand" id="brandLink" aria-label="بوابة الساكن - صندوق العمارة">
+          <img src="/assets/sandooq-logo.png" alt="صندوق العمارة" width="38" height="38" />
+          <div class="brand-text">
+            <strong data-i18n="brandTitle">صندوق العمارة</strong>
+            <span data-i18n="brandSubtitle">بوابة الساكن المباشرة</span>
+          </div>
+        </a>
+
+        <div class="topbar-actions">
+          <button type="button" class="icon-btn" id="unitSwitcherBtn" hidden title="تبديل الشقة">
+            <span id="unitSwitcherLabel">شقة</span>
+            <span aria-hidden="true">⌄</span>
+          </button>
+          <button type="button" class="icon-btn" id="langToggleBtn" aria-label="تغيير اللغة">EN</button>
+          <button type="button" class="icon-btn" id="themeToggleBtn" aria-label="تبديل المظهر">☀️</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+      <!-- Global Status / Error Banner -->
+      <div id="toastBanner" class="toast-banner no-print" hidden role="status" aria-live="polite"></div>
+
+      <!-- ENTRY VIEW (Code Input) -->
+      <section id="entryView" class="entry-view">
+        <div class="entry-card">
+          <div class="entry-badge" data-i18n="entryBadge">يعمل على آيفون وأندرويد والكمبيوتر بدون تثبيت</div>
+          <h1 data-i18n="entryTitle">تابع حساب شقتك بكود الشقة</h1>
+          <p class="entry-desc" data-i18n="entryDesc">
+            أدخل كود الشقة السري الذي استلمته من أمين الصندوق، أو الصق رسالة الدعوة كاملة من الواتساب وسيتم استخراج الكود تلقائياً.
+          </p>
+
+          <form id="codeForm" class="code-form" novalidate>
+            <label for="unitCodeInput" class="input-label" data-i18n="codeLabel">كود الشقة السري</label>
+            <div class="input-row">
+              <input
+                id="unitCodeInput"
+                name="unitCode"
+                type="text"
+                dir="ltr"
+                autocomplete="off"
+                autocapitalize="characters"
+                spellcheck="false"
+                placeholder="SDQ-7B9K-4W2M-8P6R"
+                aria-describedby="entryError"
+              />
+              <button type="button" class="btn secondary compact" id="pasteBtn" data-i18n="pasteBtn">لصق 📋</button>
+            </div>
+
+            <label class="checkbox-row">
+              <input type="checkbox" id="rememberUnitCheck" checked />
+              <span data-i18n="rememberLabel">تذكر هذه الشقة على هذا الجهاز للدخول السريع</span>
+            </label>
+
+            <div id="entryError" class="form-error" hidden role="alert"></div>
+
+            <button type="submit" class="btn primary full" id="enterPortalBtn">
+              <span class="btn-label" data-i18n="enterBtn">دخول إلى حساب شقتي</span>
+              <span class="spinner" hidden aria-hidden="true"></span>
+            </button>
+          </form>
+
+          <!-- Saved Units (if any on this device) -->
+          <div id="savedUnitsBox" class="saved-units" hidden>
+            <div class="saved-units-title" data-i18n="savedUnitsTitle">الشقق المحفوظة على هذا الجهاز</div>
+            <div id="savedUnitsList" class="saved-units-list"></div>
+          </div>
+
+          <div class="entry-footer">
+            <span data-i18n="privacyNote">🔒 خصوصيتك محمية: يرى كل ساكن بيانات شقته فقط ولا تظهر أرصدة أو أسماء الجيران.</span>
+            <a href="https://play.google.com/store/apps/details?id=com.amrem.sandooqelamara" target="_blank" rel="noopener" class="play-link" data-i18n="androidAppLink">
+              هل تستخدم أندرويد؟ حمّل التطبيق الرسمي للإشعارات الفورية ↗
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- PORTAL VIEW (Authenticated by unit code) -->
+      <section id="portalView" class="portal-view" hidden>
+        <!-- Print Header (visible only when printing A4 PDF) -->
+        <div class="print-header print-only">
+          <div>
+            <h1 id="printBuildingTitle">صندوق العمارة</h1>
+            <p id="printUnitMeta">كشف حساب الشقة</p>
+          </div>
+          <div class="print-date" id="printDate"></div>
+        </div>
+
+        <!-- Building & Unit Hero Card -->
+        <div class="hero-card">
+          <div class="hero-top">
+            <div>
+              <div class="hero-building" id="portalBuildingTitle"></div>
+              <h1 class="hero-unit">
+                <span id="portalUnitNumber"></span>
+                <span class="floor-chip" id="portalFloorChip" hidden></span>
+              </h1>
+              <div class="hero-resident" id="portalResidentName"></div>
+            </div>
+            <div class="hero-badges">
+              <span class="status-badge" id="portalStatusBadge"></span>
+              <span class="supervisor-badge" id="portalSupervisorBadge" hidden data-i18n="supervisorBadge">لجنة المراجعة 🛡️</span>
+            </div>
+          </div>
+
+          <div class="hero-metrics">
+            <div class="metric-box highlight">
+              <span class="metric-label" data-i18n="totalDueLabel">إجمالي المتبقي المستحق</span>
+              <strong class="metric-value" id="metricTotalDue">0</strong>
+            </div>
+            <div class="metric-box">
+              <span class="metric-label" data-i18n="monthlyFeeLabel">الاشتراك الشهري</span>
+              <strong class="metric-value" id="metricMonthlyFee">0</strong>
+            </div>
+            <div class="metric-box">
+              <span class="metric-label" data-i18n="projectDueLabel">متبقي المشاريع</span>
+              <strong class="metric-value" id="metricProjectDue">0</strong>
+            </div>
+            <div class="metric-box">
+              <span class="metric-label" data-i18n="dueDayLabel">يوم الاستحقاق</span>
+              <strong class="metric-value" id="metricDueDay">1</strong>
+            </div>
+          </div>
+
+          <div class="hero-meta-bar">
+            <span id="portalUpdatedAt"></span>
+            <div class="hero-actions no-print">
+              <button type="button" class="btn ghost compact" id="refreshBtn" data-i18n="refreshBtn">تحديث ↻</button>
+              <button type="button" class="btn ghost compact" id="printBtn" data-i18n="printBtn">طباعة / PDF 🖨️</button>
+              <button type="button" class="btn ghost compact danger-text" id="logoutUnitBtn" data-i18n="switchCodeBtn">تغيير الكود</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tabs Navigation -->
+        <nav class="tabs no-print" role="tablist" aria-label="أقسام بوابة الساكن">
+          <button type="button" class="tab active" role="tab" data-tab="overview" aria-selected="true" data-i18n="tabOverview">شقتي 🏠</button>
+          <button type="button" class="tab" role="tab" data-tab="receipts" aria-selected="false" data-i18n="tabReceipts">الإيصالات 🧾</button>
+          <button type="button" class="tab" role="tab" data-tab="community" aria-selected="false">
+            <span data-i18n="tabCommunity">المجتمع 👥</span>
+            <span class="tab-dot" id="urgentNoticeDot" hidden></span>
+          </button>
+          <button type="button" class="tab" role="tab" data-tab="supervisor" id="supervisorTabBtn" hidden aria-selected="false" data-i18n="tabSupervisor">ملخص الصندوق 📊</button>
+        </nav>
+
+        <!-- Tab: Overview -->
+        <div class="tab-panel active" id="panel-overview" role="tabpanel">
+          <div class="grid-2">
+            <!-- Manager Contact Card -->
+            <div class="card">
+              <h2 class="card-title" data-i18n="managerCardTitle">إدارة العمارة والتواصل</h2>
+              <p class="card-subtitle" id="portalManagerName"></p>
+              <p class="card-muted" id="portalManagerPhone" dir="ltr"></p>
+              <div class="card-actions no-print" id="managerActions"></div>
+            </div>
+
+            <!-- Quick Summary Card -->
+            <div class="card">
+              <h2 class="card-title" data-i18n="accountSummaryTitle">ملخص الحساب</h2>
+              <ul class="kv-list" id="accountSummaryList"></ul>
+            </div>
+          </div>
+
+          <!-- Special Projects Section -->
+          <div class="card" id="projectsCard">
+            <div class="card-header-row">
+              <h2 class="card-title" data-i18n="projectsTitle">المشاريع الخاصة والتحسينات</h2>
+              <span class="count-pill" id="projectsCountPill">0</span>
+            </div>
+            <div id="projectsList" class="stack-list"></div>
+          </div>
+
+          <!-- Latest Payments Preview -->
+          <div class="card">
+            <div class="card-header-row">
+              <h2 class="card-title" data-i18n="latestPaymentsTitle">أحدث الإيصالات المسجلة</h2>
+              <button type="button" class="link-btn no-print" id="viewAllReceiptsBtn" data-i18n="viewAll">عرض الكل ←</button>
+            </div>
+            <div id="latestPaymentsList" class="stack-list"></div>
+          </div>
+        </div>
+
+        <!-- Tab: Receipts -->
+        <div class="tab-panel" id="panel-receipts" role="tabpanel" hidden>
+          <div class="card">
+            <div class="card-header-row">
+              <div>
+                <h2 class="card-title" data-i18n="allReceiptsTitle">سجل مدفوعات وإيصالات الشقة</h2>
+                <p class="card-muted" id="receiptsTotalLine"></p>
+              </div>
+              <button type="button" class="btn secondary compact no-print" id="printReceiptsBtn" data-i18n="printStatementBtn">حفظ كشف حساب PDF</button>
+            </div>
+            <div id="allPaymentsList" class="stack-list"></div>
+          </div>
+        </div>
+
+        <!-- Tab: Community -->
+        <div class="tab-panel" id="panel-community" role="tabpanel" hidden>
+          <div class="card">
+            <div class="card-header-row">
+              <h2 class="card-title" data-i18n="pollsTitle">استطلاعات الرأي والتصويت الحي</h2>
+              <span class="count-pill" id="pollsCountPill">0</span>
+            </div>
+            <div id="pollsList" class="stack-list"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header-row">
+              <h2 class="card-title" data-i18n="noticesTitle">لوحة إعلانات العمارة</h2>
+              <span class="count-pill" id="noticesCountPill">0</span>
+            </div>
+            <div id="noticesList" class="stack-list"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header-row">
+              <h2 class="card-title" data-i18n="techsTitle">دليل الفنيين المعتمدين</h2>
+              <span class="count-pill" id="techsCountPill">0</span>
+            </div>
+            <div id="techsList" class="tech-grid"></div>
+          </div>
+        </div>
+
+        <!-- Tab: Supervisor (Read-only for Audit Committee) -->
+        <div class="tab-panel" id="panel-supervisor" role="tabpanel" hidden>
+          <div class="card">
+            <div class="card-header-row">
+              <h2 class="card-title" data-i18n="supervisorTitle">ملخص الصندوق العام (قراءة فقط)</h2>
+              <span class="supervisor-badge" data-i18n="supervisorBadge">لجنة المراجعة 🛡️</span>
+            </div>
+            <div id="supervisorSummaryContainer"></div>
+          </div>
+        </div>
+
+        <!-- Add to Home Screen Tip -->
+        <div class="tip-banner no-print" id="installTip">
+          <span data-i18n="installTip">💡 نصيحة: اضغط زر المشاركة في المتصفح ثم «إضافة إلى الشاشة الرئيسية» لتفتح شقتك بلمسة واحدة مثل التطبيق!</span>
+        </div>
+      </section>
+    </main>
+
+    <!-- Multi-Unit Switcher Modal -->
+    <div class="modal-backdrop no-print" id="switcherModal" hidden>
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="switcherModalTitle">
+        <div class="modal-header">
+          <h3 id="switcherModalTitle" data-i18n="switcherTitle">شققك المحفوظة</h3>
+          <button type="button" class="icon-btn" id="closeSwitcherBtn" aria-label="إغلاق">✕</button>
+        </div>
+        <div id="switcherList" class="saved-units-list"></div>
+        <button type="button" class="btn secondary full" id="addAnotherUnitBtn" data-i18n="addAnotherUnit">+ إضافة شقة أخرى</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/resident/portal.js" defer></script>
+</body>
+</html>
