@@ -18,6 +18,23 @@
   <link rel="preload" href="/assets/fonts/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/assets/fonts/cairo-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/resident/styles.css" />
+  <!-- Alternate Languages (hreflang) -->
+  <link rel="alternate" hreflang="ar" href="https://sandoqalemara.com/resident/index.html" />
+  <link rel="alternate" hreflang="en" href="https://sandoqalemara.com/en/" />
+  <link rel="alternate" hreflang="x-default" href="https://sandoqalemara.com/" />
+  <!-- Immediate Theme Synchronizer (Zero-Flash Light/Dark Mode) -->
+  <script>
+    (function() {
+      try {
+        var theme = localStorage.getItem('sandooq_theme') || 'dark';
+        if (theme === 'light') {
+          document.documentElement.classList.add('light-theme');
+          if (document.body) document.body.classList.add('light-theme');
+          else document.addEventListener('DOMContentLoaded', function() { document.body.classList.add('light-theme'); });
+        }
+      } catch(e) {}
+    })();
+  </script>
 </head>
 <body>
   <div class="app-shell">
@@ -280,5 +297,12 @@
   </div>
 
   <script src="/resident/portal.js" defer></script>
+<!-- TEMPLATE: SCRIPTS -->
+<!-- Sandooq El-Amara — Global Scripts Template -->
+<script src="../script.js" defer></script>
+<script src="../js/simulator.js" defer></script>
+<script src="../js/search.js" defer></script>
+<script src="../js/quiz.js" defer></script>
+<!-- /TEMPLATE: SCRIPTS -->
 </body>
 </html>
