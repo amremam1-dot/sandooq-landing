@@ -463,7 +463,10 @@
 
   function renderPortal(portal) {
     const cur = portal.currency || "EGP";
-    const totalDue = Number(portal.totalArrears || 0) + Number(portal.projectArrears || 0);
+    const totalArrearsVal = Number(portal.totalArrears || 0);
+    const projectArrearsVal = Number(portal.projectArrears || 0);
+    // totalArrears from the app already includes matured projectArrears; avoid double-counting.
+    const totalDue = Math.max(totalArrearsVal, projectArrearsVal);
     const hasDue = totalDue > 0.01;
 
     $("portalBuildingTitle").textContent = portal.buildingTitle || t("brandTitle");
@@ -475,7 +478,13 @@
 
     const floorChip = $("portalFloorChip");
     if (portal.floorNumber) {
-      floorChip.textContent = `${t("floorPrefix")} ${portal.floorNumber}`;
+      const rawFloor = String(portal.floorNumber).trim();
+      const floorPrefix = t("floorPrefix");
+      const hasPrefix =
+        rawFloor.startsWith("الدور") ||
+        /^floor\b/i.test(rawFloor) ||
+        rawFloor.startsWith(floorPrefix);
+      floorChip.textContent = hasPrefix ? rawFloor : `${floorPrefix} ${rawFloor}`;
       floorChip.hidden = false;
     } else {
       floorChip.hidden = true;
